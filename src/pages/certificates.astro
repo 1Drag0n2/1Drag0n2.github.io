@@ -1,0 +1,16 @@
+---
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/certificates/*.{jpg,jpeg,png,webp}', { eager: true });
+const items = Object.entries(files)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([path, image]) => ({ src: image.default, caption: path.split('/').pop()!.replace(/\.\w+$/, '').replace(/[-_]/g, ' ') }));
+---
+<Base title="Credentials" description="Certifications and learning milestones.">
+  <p class="eyebrow"><span class="eyebrow-line"></span> VERIFIED MILESTONES</p>
+  <h1>Credentials</h1>
+  <p class="hero-copy">Proof of practice. A record of things learned, tested, and earned.</p>
+  <Gallery items={items} empty="No credentials have been added yet." />
+</Base>
