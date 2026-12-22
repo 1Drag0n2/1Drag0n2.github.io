@@ -3,23 +3,34 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { sections } from '../lib/sections';
-import { site, base } from '../lib/site';
 
 const posts = await getPosts();
-const count = (id: string) => posts.filter((p) => p.data.section === id).length;
+const featured = posts.slice(0, 5);
 ---
 <Base>
-  <h1>{site.tagline}</h1>
-  <div class="term" role="navigation" aria-label="Índice">
-    <div class="prompt">{site.name.toLowerCase()}@blog:~$ ls secciones/</div>
-    <ul>
-      {Object.entries(sections).map(([id, s]) => (
-        <li><a href={`${base}/${id}/`}>{id}/</a><span class="dim">({count(id)}) {s.blurb}</span></li>
+  <section class="hero">
+    <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT SECURITY NOTES <span class="eyebrow-id">[ 001 — PRESENT ]</span></div>
+    <h1>Curiosity is<br />a <span class="accent-text">vulnerability.</span></h1>
+    <p class="hero-copy">A personal lab for offensive security, vulnerability research, and the things worth understanding beneath the surface.</p>
+    <div class="hero-bottom">
+      <a class="primary-link" href="/writeups/">EXPLORE THE WRITE-UPS <span>↗</span></a>
+      <span class="hero-aside">THINK DEEP. TEST ETHICALLY. DOCUMENT EVERYTHING.</span>
+    </div>
+    <div class="hero-art" aria-hidden="true"><span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><span class="art-ring"></span><span class="art-core">H<span>.</span></span><span class="art-coord">33° / 0xFF / 2026</span></div>
+  </section>
+  <section class="section-index" aria-label="Explore topics">
+    <div class="section-heading"><span>01 / EXPLORE</span><span>SELECT A DIRECTORY</span></div>
+    <div class="topic-grid">
+      {Object.entries(sections).map(([id, section], i) => (
+        <a class="topic-card" href={`/${id}/`}>
+          <span class="topic-number">0{i + 1}</span><span class="topic-name">{section.name}</span><span class="topic-arrow">↗</span>
+        </a>
       ))}
-      <li><a href={`${base}/gallery/`}>Gallery/</a><span class="dim">Fotos de setup, eventos y retos.</span></li>
-      <li><a href={`${base}/certificates/`}>Certificates/</a><span class="dim">Obtain Certificates.</span></li>
-    </ul>
-  </div>
-  <h2>Lasts Posts</h2>
-  {posts.length ? <PostList posts={posts.slice(0, 8)} showSection /> : <p class="dim">Aún no hay entradas.</p>}
+    </div>
+  </section>
+  <section class="latest">
+    <div class="section-heading"><span>02 / LATEST INTEL</span><span>{String(posts.length).padStart(2, '0')} ENTRIES</span></div>
+    {featured.length ? <PostList posts={featured} showSection /> : <p class="empty-state">No entries in the log yet. Check back soon.</p>}
+  </section>
+  <div class="closing-line"><span>END OF TRANSMISSION</span><span>HACKL0G.IO <b>●</b></span></div>
 </Base>
