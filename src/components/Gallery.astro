@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props { items: { src: ImageMetadata; caption: string }[]; empty: string }
+const { items, empty } = Astro.props;
+---
+{items.length === 0 ? (
+  <p class="dim">{empty}</p>
+) : (
+  <div class="grid">
+    {items.map((i) => (
+      <figure>
+        <Image src={i.src} alt={i.caption} width={640} loading="lazy" />
+        <figcaption>{i.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+)}

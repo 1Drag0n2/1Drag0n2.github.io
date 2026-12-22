@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { sections } from '../lib/sections';
+import { site, base } from '../lib/site';
+
+const posts = await getPosts();
+const count = (id: string) => posts.filter((p) => p.data.section === id).length;
+---
+<Base>
+  <h1>{site.tagline}</h1>
+  <div class="term" role="navigation" aria-label="Índice">
+    <div class="prompt">{site.name.toLowerCase()}@blog:~$ ls secciones/</div>
+    <ul>
+      {Object.entries(sections).map(([id, s]) => (
+        <li><a href={`${base}/${id}/`}>{id}/</a><span class="dim">({count(id)}) {s.blurb}</span></li>
+      ))}
+      <li><a href={`${base}/gallery/`}>Gallery/</a><span class="dim">Fotos de setup, eventos y retos.</span></li>
+      <li><a href={`${base}/certificates/`}>Certificates/</a><span class="dim">Obtain Certificates.</span></li>
+    </ul>
+  </div>
+  <h2>Lasts Posts</h2>
+  {posts.length ? <PostList posts={posts.slice(0, 8)} showSection /> : <p class="dim">Aún no hay entradas.</p>}
+</Base>
