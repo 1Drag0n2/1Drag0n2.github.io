@@ -11,16 +11,13 @@ export async function getStaticPaths() {
 }
 const { post } = Astro.props;
 const { Content } = await render(post);
-const s = sections[post.data.section];
+const section = sections[post.data.section];
 ---
 <Base title={post.data.title} description={post.data.description}>
   <article>
-    <p class="dim"><a href={`${base}/${post.data.section}/`}>← {s.name}</a></p>
+    <p class="eyebrow"><span class="eyebrow-line"></span> <a href={`${base}/${post.data.section}/`}>← BACK TO {section.name.toUpperCase()}</a></p>
     <h1>{post.data.title}</h1>
-    <p class="meta">
-      <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
-      {post.data.tags.map((t) => <span class="tag">#{t}</span>)}
-    </p>
+    <p class="meta"><time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</p>
     <div class="prose"><Content /></div>
   </article>
 </Base>

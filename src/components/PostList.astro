@@ -1,18 +1,19 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { fmt, base } from '../lib/site';
+import { sections } from '../lib/sections';
 
 interface Props { posts: CollectionEntry<'posts'>[]; showSection?: boolean }
 const { posts, showSection = false } = Astro.props;
 ---
 <ul class="log">
-  {posts.map((p) => (
+  {posts.map((post) => (
     <li>
-      <time datetime={fmt(p.data.date)}>{fmt(p.data.date)}</time>
+      <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
       <div>
-        <a href={`${base}/${p.data.section}/${p.id}/`}>{p.data.title}</a>
-        {showSection && <span class="tag">[{p.data.section}]</span>}
-        <p>{p.data.description}</p>
+        <a href={`${base}/${post.data.section}/${post.id}/`}>{post.data.title}</a>
+        {showSection && <span class="tag">[{sections[post.data.section].name}]</span>}
+        <p>{post.data.description}</p>
       </div>
     </li>
   ))}

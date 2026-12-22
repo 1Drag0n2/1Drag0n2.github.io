@@ -12,9 +12,11 @@ const info = sections[section];
 const posts = (await getPosts()).filter((p) => p.data.section === section);
 ---
 <Base title={info.name} description={info.blurb}>
+  <p class="eyebrow"><span class="eyebrow-line"></span> DIRECTORY / {section.toUpperCase()}</p>
   <h1>{info.name}</h1>
-  <p class="dim">{info.blurb}</p>
-  {posts.length ? <PostList posts={posts} /> : (
-    <p class="dim">Aún no hay entradas. Crea un .md en <code>src/content/posts</code> con <code>section: {section}</code>.</p>
-  )}
+  <p class="hero-copy">{info.blurb}</p>
+  <section class="latest">
+    <div class="section-heading"><span>LOG ENTRIES</span><span>{String(posts.length).padStart(2, '0')} RESULTS</span></div>
+    {posts.length ? <PostList posts={posts} /> : <p class="empty-state">Nothing logged here yet. New entries will appear when available.</p>}
+  </section>
 </Base>
