@@ -1,0 +1,92 @@
+---
+import { base } from '../lib/site';
+---
+<section class="terminal-section" aria-labelledby="terminal-title">
+  <div class="section-heading"><span id="terminal-title">02 / INTERACTIVE SHELL</span><span>LOCAL SIMULATION · SAFE MODE</span></div>
+  <div class="terminal-window" data-terminal data-base={base}>
+    <div class="terminal-bar">
+      <div class="terminal-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span>guest@hackl0g: ~</span>
+      <span class="terminal-lock">READ-ONLY SESSION</span>
+    </div>
+    <div class="terminal-screen">
+      <div class="terminal-welcome">
+        <p class="terminal-ascii"> _   _   ___   ____  _  __   _     ___   ____</p>
+        <p class="terminal-ascii">| | | | / _ \ / ___|| |/ /  | |   / _ \ / ___|</p>
+        <p class="terminal-ascii">| |_| || | | |\___ \| ' /   | |  | | | | |  _</p>
+        <p class="terminal-ascii">|  _  || |_| | ___) | . \   | |__| |_| | |_| |</p>
+        <p class="terminal-ascii">|_| |_| \___/ |____/|_|\_\  |_____\___/ \____|</p>
+        <p class="terminal-hint">Welcome to the lab. Type <code>help</code> to see available commands.</p>
+      </div>
+      <div class="terminal-output" data-terminal-output aria-live="polite" aria-relevant="additions"></div>
+      <form class="terminal-form" data-terminal-form autocomplete="off">
+        <label for="terminal-command"><span class="terminal-prompt">guest@hackl0g:~$</span></label>
+        <input id="terminal-command" data-terminal-input name="command" type="text" placeholder="type a command..." autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" />
+        <span class="terminal-cursor" aria-hidden="true"></span>
+      </form>
+    </div>
+  </div>
+  <p class="terminal-footnote"><span>●</span> This is an interactive website demo. Commands are simulated; no system commands are executed.</p>
+</section>
+<script>
+  const terminal = document.querySelector('[data-terminal]');
+  if (terminal) {
+    const form = terminal.querySelector('[data-terminal-form]');
+    const input = terminal.querySelector('[data-terminal-input]');
+    const output = terminal.querySelector('[data-terminal-output]');
+    const base = terminal.getAttribute('data-base') || '';
+    const commands = {
+      help: [
+        'AVAILABLE COMMANDS',
+        '  help       Show this command list',
+        '  about      About this security lab',
+        '  whoami     Current operator profile',
+        '  projects   Explore current builds',
+        '  clear      Clear the terminal',
+        '  open blog  Browse the write-ups'
+      ],
+      about: [
+        'HACKL0G.IO — INDEPENDENT SECURITY NOTES',
+        'A personal lab for learning, testing, and documenting cybersecurity.',
+        'Focus: Python · offensive security · vulnerability research · ethical hacking.'
+      ],
+      whoami: [
+        'OPERATOR: guest',
+        'ROLE: security learner / software developer',
+        'MINDSET: curious, methodical, ethical.',
+        'STATUS: always learning.'
+      ],
+      projects: [
+        'CURRENT BUILDS',
+        '[BUILDING] Password Security Checker — Python fundamentals',
+        '[IN PROGRESS] Port Scanner — Python / network reconnaissance',
+        '[PLANNED] Research notebook — tools, findings, and field notes'
+      ]
+    };
+    const printLine = (value, className = '') => {
+      const line = document.createElement('p');
+      line.className = 'terminal-line' + (className ? ' ' + className : '');
+      line.textContent = value;
+      output.append(line);
+    };
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const raw = input.value.trim();
+      if (!raw) return;
+      printLine('guest@hackl0g:~$ ' + raw, 'terminal-command-line');
+      const [command, ...args] = raw.toLowerCase().split(/\s+/);
+      if (command === 'clear') {
+        output.replaceChildren();
+      } else if (command === 'open' && args.join(' ') === 'blog') {
+        window.location.href = base + '/writeups/';
+      } else if (commands[command] && args.length === 0) {
+        commands[command].forEach((line, index) => printLine(line, index === 0 ? 'terminal-result-title' : ''));
+      } else {
+        printLine('Command not found. Type "help" to see what is available.', 'terminal-error');
+      }
+      input.value = '';
+      const screen = terminal.querySelector('.terminal-screen');
+      screen.scrollTop = screen.scrollHeight;
+    });
+  }
+</script>
