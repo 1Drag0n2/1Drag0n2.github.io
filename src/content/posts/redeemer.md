@@ -1,9 +1,9 @@
 ---
 title: "Redeemer"
 description: "Unauthenticated Redis On Port 6379"
-Pwn_date: 20 Dec 2026
-section: write-ups
-tags: [plantilla, htb]
+date: 2026-12-22
+section: writeups
+tags: [htb, starting-point, redis, linux]
 ---
 
 #Solo publica máquinas de CTF/labs retiradas, o hallazgos con permiso por escrito del cliente o del programa.
