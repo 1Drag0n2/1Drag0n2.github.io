@@ -7,7 +7,7 @@ const posts = defineCollection({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    section: z.enum(['news', 'write-ups', 'tutorials', 'experiences']),
+    section: z.enum(['noticias', 'writeups', 'tutoriales', 'experiencias']),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),
