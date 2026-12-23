@@ -16,7 +16,7 @@ const links = Object.entries(sections).map(([id, s]) => ({ href: `${base}/${id}/
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#101522" />
+    <meta name="theme-color" content="#090a0e" />
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
@@ -37,9 +37,8 @@ const links = Object.entries(sections).map(([id, s]) => ({ href: `${base}/${id}/
       <div class="shell footer-inner">
         <span>© {new Date().getFullYear()} HACKL0G.IO</span>
         <span>LEARN THE RULES <b>·</b> UNDERSTAND THE SYSTEM <b>·</b> QUESTION THE CODE</span>
-        <div class="footer-links"><a href={`${base}/gallery/`}>Gallery</a><a href={`${base}/certificates/`}>Credentials</a><button class="key-easter-egg" type="button" data-key-easter-egg aria-label="Claim the hidden key" aria-pressed="false"><span aria-hidden="true">🔑</span></button><span class="key-message" data-key-message aria-live="polite"></span></div>
+        <div><a href={`${base}/gallery/`}>Gallery</a><a href={`${base}/certificates/`}>Credentials</a></div>
       </div>
     </footer>
-    <script is:inline src={`${base}/js/key-easter-egg.js`}></script>
   </body>
 </html>
