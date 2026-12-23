@@ -16,21 +16,12 @@ const featured = posts.slice(0, 5);
       <a class="primary-link" href="/writeups/">EXPLORE THE WRITE-UPS <span>↗</span></a>
       <span class="hero-aside">THINK DEEP. TEST ETHICALLY. DOCUMENT EVERYTHING.</span>
     </div>
-    <div class="hero-art" aria-hidden="true">
+    <div class="hero-art" aria-label="Interactive rotating globe with research locations">
       <div class="planet-shell">
-        <div class="planet-surface">
-          <span class="planet-continent continent-one"></span><span class="planet-continent continent-two"></span><span class="planet-continent continent-three"></span>
-          <span class="planet-grid"></span>
-          <span class="planet-pin pin-one"><i></i><b>NEXUS</b></span>
-          <span class="planet-pin pin-two"><i></i><b>ARCHIVE-07</b></span>
-          <span class="planet-pin pin-three"><i></i><b>BLACKSITE</b></span>
-          <span class="planet-pin pin-four"><i></i><b>GHOST RELAY</b></span>
-          <span class="planet-pin pin-five"><i></i><b>NULL SECTOR</b></span>
-          <span class="planet-pin pin-six"><i></i><b>THE VAULT</b></span>
-        </div>
+        <canvas class="planet-canvas" data-globe aria-label="A rotating three-dimensional globe. Locations disappear behind the planet and return as it turns." role="img"></canvas>
         <span class="planet-atmosphere"></span>
       </div>
-      <span class="planet-readout readout-top">SURFACE SCAN / LIVE</span><span class="planet-readout readout-bottom">SECTOR 07 · 33° / 0xFF</span>
+      <span class="planet-readout readout-top">GLOBAL SURFACE / LIVE</span><span class="planet-readout readout-bottom">ROTATION ACTIVE · 3D</span>
     </div>
   </section>
 
@@ -73,4 +64,4 @@ const featured = posts.slice(0, 5);
     {featured.length ? <PostList posts={featured} showSection /> : <p class="empty-state">No entries in the log yet. Check back soon.</p>}
   </section>
   <div class="closing-line"><span>END OF TRANSMISSION</span><span>HACKL0G.IO <b>●</b></span></div>
-</Base>
+<script>import '../scripts/globe.js';</script>\n</Base>
