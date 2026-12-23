@@ -37,9 +37,9 @@
 ## 🧱 Stack
 
 - **Framework:** [Astro](https://astro.build) 5.x
-- **Estilos:** CSS puro, tema oscuro con acento ámbar
+- **Estilos:** CSS puro, tema oscuro
 - **Contenido:** Markdown con content collections
-- **Hosting:** GitHub Pages
+- **Hosting:** GitHub Pages (sin servicios externos)
 - **Seguridad:** CSP estricta, sin JavaScript de terceros, sin fuentes externas
 
 ## ✍️ Añadir contenido
