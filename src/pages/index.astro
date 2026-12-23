@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
 import { getPosts } from '../lib/posts';
 import { sections } from '../lib/sections';
+import { base } from '../lib/site';
 
 const posts = await getPosts();
 const featured = posts.slice(0, 5);
@@ -13,7 +14,7 @@ const featured = posts.slice(0, 5);
     <h1>Curiosity is<br />a <span class="accent-text">vulnerability.</span></h1>
     <p class="hero-copy">A personal lab for offensive security, vulnerability research, and the things worth understanding beneath the surface.</p>
     <div class="hero-bottom">
-      <a class="primary-link" href="/writeups/">EXPLORE THE WRITE-UPS <span>↗</span></a>
+      <a class="primary-link" href={`${base}/writeups/`}>EXPLORE THE WRITE-UPS <span>↗</span></a>
       <span class="hero-aside">THINK DEEP. TEST ETHICALLY. DOCUMENT EVERYTHING.</span>
     </div>
     <div class="hero-art" aria-label="Interactive rotating globe with research locations">
@@ -53,7 +54,7 @@ const featured = posts.slice(0, 5);
     <div class="section-heading"><span>03 / EXPLORE</span><span>SELECT A DIRECTORY</span></div>
     <div class="topic-grid">
       {Object.entries(sections).map(([id, section], i) => (
-        <a class="topic-card" href={`/${id}/`}>
+        <a class="topic-card" href={`${base}/${id}/`}>
           <span class="topic-number">0{i + 1}</span><span class="topic-name">{section.name}</span><span class="topic-arrow">↗</span>
         </a>
       ))}
