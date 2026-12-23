@@ -11,7 +11,7 @@ const { posts, showSection = false } = Astro.props;
     <li>
       <time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>
       <div>
-        <a href={post.data.machineUrl ?? `${base}/${post.data.section}/${post.id}/`} target={post.data.machineUrl ? "_blank" : undefined} rel={post.data.machineUrl ? "noopener noreferrer" : undefined}>{post.data.title}</a>
+        <a href={`${base}/${post.data.section}/${post.id}/`}>{post.data.title}</a>
         {showSection && <span class="tag">[{sections[post.data.section].name}]</span>}
         <p>{post.data.description}</p>
       </div>
