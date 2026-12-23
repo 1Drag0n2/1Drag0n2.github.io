@@ -3,7 +3,6 @@ import Base from '../../layouts/Base.astro';
 import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/posts';
 import { sections, type SectionId } from '../../lib/sections';
-import { fmt, base } from '../../lib/site';
 
 export function getStaticPaths() {
   return Object.keys(sections).map((section) => ({ params: { section } }));
@@ -11,84 +10,13 @@ export function getStaticPaths() {
 const section = Astro.params.section as SectionId;
 const info = sections[section];
 const posts = (await getPosts()).filter((p) => p.data.section === section);
-const isWriteups = section === 'writeups';
-const featured = posts[0];
-const archive = posts.slice(1);
 ---
 <Base title={info.name} description={info.blurb}>
-  {isWriteups ? (
-    <div class="writeups-page">
-      <section class="writeups-hero">
-        <div class="writeups-kicker"><span class="eyebrow-line"></span> RESEARCH ARCHIVE <span> / 001 — PRESENT</span></div>
-        <div class="writeups-hero-grid">
-          <div>
-            <h1>Write<span class="accent-text">-ups.</span></h1>
-            <p class="writeups-intro">Technical breakdowns from labs, CTFs, and security research. Every finding documented. Every assumption questioned.</p>
-          </div>
-          <div class="writeups-index" aria-label="Archive statistics">
-            <div><span>DOCUMENTED CASES</span><strong>{String(posts.length).padStart(2, '0')}</strong></div>
-            <div><span>ARCHIVE STATUS</span><strong class="index-live">ACTIVE <i></i></strong></div>
-            <div><span>RESEARCH MODE</span><strong>ETHICAL / LAB</strong></div>
-          </div>
-        </div>
-        <div class="writeups-signal"><span>HACKL0G.IO / KNOWLEDGE BASE</span><span>NO SHORTCUTS. JUST EVIDENCE.</span></div>
-      </section>
-
-      <section class="case-section" aria-labelledby="case-heading">
-        <div class="case-section-heading"><span id="case-heading">01 / LATEST CASE FILE</span><span>{String(posts.length).padStart(2, '0')} RECORDS FOUND</span></div>
-        {featured ? (
-          <article class="featured-case">
-            <div class="case-visual" aria-hidden="true">
-              <div class="case-visual-grid"></div>
-              <span class="case-visual-cross cross-one">+</span><span class="case-visual-cross cross-two">+</span>
-              <div class="case-visual-core"><span>CASE</span><strong>001</strong><span>HTB / LINUX</span></div>
-              <span class="case-visual-coordinate">RED TEAM NOTES · 0x001</span>
-            </div>
-            <div class="case-content">
-              <div class="case-meta"><span>FIELD REPORT / {fmt(featured.data.date)}</span><span class="case-status"><i></i> PUBLISHED</span></div>
-              <p class="case-label">LATEST WRITE-UP</p>
-              <h2>{featured.data.title}</h2>
-              <p class="case-description">{featured.data.description}</p>
-              <div class="case-tags">
-                {featured.data.tags.map((tag) => <span>#{tag}</span>)}
-              </div>
-              <div class="case-bottom">
-                <span>AUTHORIZED LAB ENVIRONMENT</span>
-                <a href={`${base}/${featured.data.section}/${featured.id}/`}>READ CASE FILE <span>↗</span></a>
-              </div>
-            </div>
-          </article>
-        ) : (
-          <div class="writeups-empty">
-            <span class="empty-mark">[ 0x00 ]</span>
-            <h2>The archive is waiting.</h2>
-            <p>No case files have been published yet. The next investigation starts with a question.</p>
-          </div>
-        )}
-      </section>
-
-      {archive.length > 0 && (
-        <section class="case-archive">
-          <div class="case-section-heading"><span>02 / ARCHIVE INDEX</span><span>ALL DOCUMENTED CASES</span></div>
-          <PostList posts={archive} />
-        </section>
-      )}
-
-      <aside class="ethics-strip">
-        <span class="ethics-mark">!</span>
-        <div><strong>RESEARCH WITH PERMISSION.</strong><p>Only retired CTF/lab machines or findings backed by explicit authorization. Curiosity is not an excuse to cross the line.</p></div>
-        <span class="ethics-code">SCOPE FIRST / ALWAYS</span>
-      </aside>
-    </div>
-  ) : (
-    <>
-      <p class="eyebrow"><span class="eyebrow-line"></span> DIRECTORY / {section.toUpperCase()}</p>
-      <h1>{info.name}</h1>
-      <p class="hero-copy">{info.blurb}</p>
-      <section class="latest">
-        <div class="section-heading"><span>LOG ENTRIES</span><span>{String(posts.length).padStart(2, '0')} RESULTS</span></div>
-        {posts.length ? <PostList posts={posts} /> : <p class="empty-state">Nothing logged here yet. New entries will appear when available.</p>}
-      </section>
-    </>
-  )}
+  <p class="eyebrow"><span class="eyebrow-line"></span> DIRECTORY / {section.toUpperCase()}</p>
+  <h1>{info.name}</h1>
+  <p class="hero-copy">{info.blurb}</p>
+  <section class="latest">
+    <div class="section-heading"><span>LOG ENTRIES</span><span>{String(posts.length).padStart(2, '0')} RESULTS</span></div>
+    {posts.length ? <PostList posts={posts} /> : <p class="empty-state">Nothing logged here yet. New entries will appear when available.</p>}
+  </section>
 </Base>
