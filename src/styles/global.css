@@ -157,3 +157,28 @@ body::before {
 /* Write-up reading alignment and machine title links */
 .machine-title-link{color:inherit;text-decoration:none;transition:color .2s}
 .machine-title-link:hover{color:var(--accent)}
+
+
+/* Rotating holographic planet — lightweight CSS 3D, no external assets */
+.hero-art{width:min(43vw,470px);aspect-ratio:1;right:0;opacity:1;perspective:900px;transform:translateY(-48%)}
+.planet-shell{position:absolute;inset:14%;border-radius:50%;overflow:hidden;transform-style:preserve-3d;background:radial-gradient(circle at 32% 28%,#6d7480 0,#303641 18%,#151a24 48%,#080a10 76%);box-shadow:inset -28px -10px 45px #020308, inset 10px 8px 28px #d7dce51c,0 0 45px #9ba8c01b,0 0 100px #aab5c00b;animation:planet-float 8s ease-in-out infinite}
+.planet-surface{position:absolute;inset:-2%;border-radius:50%;overflow:hidden;transform-style:preserve-3d;animation:planet-rotate 24s linear infinite;background:radial-gradient(ellipse at 30% 38%,#aab3c022,transparent 35%),radial-gradient(ellipse at 70% 70%,#02040a99,transparent 55%)}
+.planet-continent{position:absolute;display:block;background:linear-gradient(135deg,#b9c2cf40,#66728419 65%,transparent);filter:blur(1px);border:1px solid #c5ceda28}
+.continent-one{width:39%;height:23%;left:13%;top:24%;border-radius:58% 42% 66% 34%/40% 55% 45% 60%;transform:rotate(-24deg)}
+.continent-two{width:27%;height:37%;left:53%;top:43%;border-radius:42% 58% 37% 63%/55% 35% 65% 45%;transform:rotate(28deg)}
+.continent-three{width:17%;height:12%;left:35%;top:70%;border-radius:50%;transform:rotate(-12deg)}
+.planet-grid{position:absolute;inset:-10%;border-radius:50%;opacity:.38;background:repeating-linear-gradient(0deg,transparent 0 22px,#b8c2d02c 23px,#b8c2d02c 24px,transparent 25px 47px),repeating-linear-gradient(90deg,transparent 0 27px,#b8c2d026 28px,#b8c2d026 29px,transparent 30px 57px);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 72%)}
+.planet-atmosphere{position:absolute;inset:-2%;border-radius:50%;border:1px solid #c4d0e34a;box-shadow:0 0 14px #c5d2e522,inset 0 0 20px #c5d2e51c;pointer-events:none}
+.planet-orbit{position:absolute;inset:8%;border:1px solid #aebbd12c;border-radius:50%;transform:rotate(-24deg) scaleY(.35)}
+.orbit-two{inset:2% 13%;transform:rotate(56deg) scaleY(.42);border-style:dashed;opacity:.45}
+.planet-pin{position:absolute;display:flex;align-items:center;gap:5px;color:#e0e5ee;font: .48rem var(--mono);letter-spacing:.1em;text-shadow:0 0 8px #dce5f5a8;white-space:nowrap;animation:pin-pulse 3.2s ease-in-out infinite}
+.planet-pin i{width:6px;height:6px;border-radius:50%;background:#e5edf9;box-shadow:0 0 0 4px #c9d7ed25,0 0 12px #e5edf9}
+.pin-one{left:22%;top:37%}.pin-two{left:61%;top:55%;animation-delay:1s}.pin-three{left:39%;top:76%;animation-delay:2s}
+.planet-readout{position:absolute;color:#9ba7ba;font: .52rem var(--mono);letter-spacing:.13em;white-space:nowrap}
+.readout-top{top:4%;left:3%}.readout-bottom{bottom:5%;right:0}
+.planet-cross{position:absolute;right:13%;top:23%;color:#d2d9e5;font:1.1rem var(--mono)}
+@keyframes planet-rotate{from{transform:rotateY(0deg) rotateZ(-8deg)}to{transform:rotateY(360deg) rotateZ(-8deg)}}
+@keyframes planet-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes pin-pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:760px){.hero-art{width:64vw;right:-16%;top:62%;opacity:.72}.planet-pin b{display:none}.planet-readout{font-size:.43rem}}
+@media(prefers-reduced-motion:reduce){.planet-shell,.planet-surface,.planet-pin{animation:none}}
