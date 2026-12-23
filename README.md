@@ -40,26 +40,20 @@
 - **Estilos:** CSS puro, tema oscuro con acento ámbar
 - **Contenido:** Markdown con content collections
 - **Hosting:** GitHub Pages
-- **CI/CD:** GitHub Actions (deploy automático en cada push a `main`)
 - **Seguridad:** CSP estricta, sin JavaScript de terceros, sin fuentes externas
 
 ## ✍️ Añadir contenido
 
-Crea un `.md` en `src/content/posts/` con este frontmatter:
 
 ```markdown
 ---
-title: "Nombre de la entrada"
-description: "Resumen breve, sin datos sensibles"
+title: "0xFF"
+description: "datos sensibles"
 date: 2026-12-22
 section: writeups
 tags: [htb, linux, redis]
 ---
 ```
-
-Valores válidos para `section`: `noticias`, `writeups`, `tutoriales`, `experiencias`.
-
-Con `draft: true` la entrada no se publica pero sí queda en el repo.
 
 ## 🛠️ Desarrollo local
 
@@ -76,6 +70,6 @@ MIT. Usa lo que quieras, pero no me hagas responsable de nada.
 
 <div align="center">
 
-Hecho con ☕ y demasiadas máquinas resueltas de madrugada.
+Offense informs defense.
 
 </div>
