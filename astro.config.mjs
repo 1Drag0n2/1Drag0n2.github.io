@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// Repo llamado TUUSUARIO.github.io -> no hace falta "base".
-// Si el repo tiene otro nombre (ej. "blog"), añade: base: '/blog'
+// GitHub Pages project site: https://1drag0n2.github.io/HackL0g.io/
 export default defineConfig({
-  site: 'https://1Drag0n2.github.io',
+  site: 'https://1drag0n2.github.io',
+  base: '/HackL0g.io',
   markdown: { shikiConfig: { theme: 'github-dark' } },
 });
