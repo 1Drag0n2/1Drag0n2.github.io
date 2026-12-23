@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import Terminal from '../components/Terminal.astro';
 import { getPosts } from '../lib/posts';
 import { sections } from '../lib/sections';
 
@@ -20,10 +19,8 @@ const featured = posts.slice(0, 5);
     <div class="hero-art" aria-hidden="true"><span class="art-cross cross-a">+</span><span class="art-cross cross-b">+</span><span class="art-ring"></span><span class="art-core">H<span>.</span></span><span class="art-coord">33° / 0xFF / 2026</span></div>
   </section>
 
-  <Terminal />
-
   <section class="lab-section">
-    <div class="section-heading"><span>03 / THE LAB</span><span>BUILT IN PUBLIC · UPDATED AS I LEARN</span></div>
+    <div class="section-heading"><span>02 / THE LAB</span><span>BUILT IN PUBLIC · UPDATED AS I LEARN</span></div>
     <div class="lab-grid">
       <article class="lab-card">
         <div class="lab-card-top"><span>PY / 001</span><span class="lab-status">BUILDING</span></div>
@@ -47,7 +44,7 @@ const featured = posts.slice(0, 5);
   </section>
 
   <section class="section-index" aria-label="Explore topics">
-    <div class="section-heading"><span>04 / EXPLORE</span><span>SELECT A DIRECTORY</span></div>
+    <div class="section-heading"><span>03 / EXPLORE</span><span>SELECT A DIRECTORY</span></div>
     <div class="topic-grid">
       {Object.entries(sections).map(([id, section], i) => (
         <a class="topic-card" href={`/${id}/`}>
@@ -57,7 +54,7 @@ const featured = posts.slice(0, 5);
     </div>
   </section>
   <section class="latest">
-    <div class="section-heading"><span>05 / LATEST INTEL</span><span>{String(posts.length).padStart(2, '0')} ENTRIES</span></div>
+    <div class="section-heading"><span>04 / LATEST INTEL</span><span>{String(posts.length).padStart(2, '0')} ENTRIES</span></div>
     {featured.length ? <PostList posts={featured} showSection /> : <p class="empty-state">No entries in the log yet. Check back soon.</p>}
   </section>
   <div class="closing-line"><span>END OF TRANSMISSION</span><span>HACKL0G.IO <b>●</b></span></div>
