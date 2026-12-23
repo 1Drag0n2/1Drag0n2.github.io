@@ -16,7 +16,7 @@ const section = sections[post.data.section];
 <Base title={post.data.title} description={post.data.description}>
   <article>
     <p class="eyebrow"><span class="eyebrow-line"></span> <a href={`${base}/${post.data.section}/`}>← BACK TO {section.name.toUpperCase()}</a></p>
-    <h1>{post.data.machineUrl ? <a class="machine-title-link" href={post.data.machineUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${post.data.title} on Hack The Box`}>{post.data.title}</a> : post.data.title}</h1>
+    <h1>{post.data.title}</h1>
     <p class="meta"><time datetime={fmt(post.data.date)}>{fmt(post.data.date)}</time>{post.data.tags.map((tag) => <span class="tag">#{tag}</span>)}</p>
     <div class="prose"><Content /></div>
   </article>
