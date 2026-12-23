@@ -15,9 +15,9 @@
 
 ## 🚀 ¿Qué es esto?
 
-**HackL0g.io** es mi blog personal de ciberseguridad. Aquí documento lo que voy aprendiendo mientras resuelvo máquinas, analizo noticias del sector y pruebo herramientas de pentesting.
+**HackL0g.io** es mi blog personal de ciberseguridad. Aquí documento lo que voy aprendiendo mientras resuelvo máquinas, analizo noticias del sector y pruebo herramientas de pentesting. Tambien me gusta aprender Python
 
-El sitio es **estático** (Astro + GitHub Pages), sin backend, sin base de datos y sin cookies. Cero coste, cero tracking.
+
 
 ## 📂 Qué vas a encontrar
 
