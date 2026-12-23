@@ -40,43 +40,6 @@ const links = Object.entries(sections).map(([id, s]) => ({ href: `${base}/${id}/
         <div class="footer-links"><a href={`${base}/gallery/`}>Gallery</a><a href={`${base}/certificates/`}>Credentials</a><button class="key-easter-egg" type="button" data-key-easter-egg aria-label="Claim the hidden key" aria-pressed="false"><span aria-hidden="true">🔑</span></button><span class="key-message" data-key-message aria-live="polite"></span></div>
       </div>
     </footer>
-    <script>
-      const keyButton = document.querySelector<HTMLButtonElement>('[data-key-easter-egg]');
-      const keyMessage = document.querySelector<HTMLElement>('[data-key-message]');
-
-      if (keyButton && keyMessage) {
-        const storageKey = 'hacklog-key-claimed';
-
-        const showClaimedKey = (message: string) => {
-          keyButton.dataset.claimed = 'true';
-          keyButton.setAttribute('aria-pressed', 'true');
-          keyButton.setAttribute('aria-label', 'You found the key');
-          keyButton.innerHTML = '<span aria-hidden="true">🗝️</span>';
-          keyMessage.textContent = message;
-        };
-
-        try {
-          if (localStorage.getItem(storageKey) === 'true') {
-            showClaimedKey('KEY CLAIMED');
-          }
-        } catch {
-          // The key still works for this visit if browser storage is unavailable.
-        }
-
-        keyButton.addEventListener('click', () => {
-          if (keyButton.dataset.claimed === 'true') {
-            keyMessage.textContent = 'ALREADY CLAIMED';
-            return;
-          }
-
-          showClaimedKey('YOU FOUND THE KEY!');
-          try {
-            localStorage.setItem(storageKey, 'true');
-          } catch {
-            // Keep the claimed state for the current page even without storage.
-          }
-        });
-      }
-    </script>
+    <script is:inline src={`${base}/js/key-easter-egg.js`}></script>
   </body>
 </html>
