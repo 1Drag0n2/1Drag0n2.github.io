@@ -259,3 +259,83 @@ pre,figure img{border-radius:10px}
   .planet-shell::after{display:none}
   .planet-pin{animation:none;opacity:1}
 }
+
+
+/* Brand + true spherical globe */
+.brand{gap:0;font-size:.92rem;letter-spacing:.11em;color:#e7ebf2}
+.brand-mark{display:none}
+.brand-typing{
+  display:inline-block;
+  width:0;
+  max-width:10ch;
+  overflow:hidden;
+  white-space:nowrap;
+  vertical-align:bottom;
+  border-right:1px solid #cbd5e2;
+  padding-right:4px;
+  line-height:1.2;
+  text-shadow:0 0 18px rgba(191,207,229,.12);
+  animation:brand-type 5.4s steps(10,end) infinite;
+}
+@keyframes brand-type{
+  0%,9%{width:0}
+  42%,72%{width:10ch}
+  94%,100%{width:0}
+}
+.hero-art{
+  width:min(45vw,490px);
+  right:-1%;
+  top:50%;
+  opacity:1;
+  perspective:none;
+  transform:translateY(-48%);
+  filter:drop-shadow(0 22px 46px rgba(0,0,0,.34));
+}
+.planet-shell{
+  inset:8%;
+  overflow:visible;
+  background:transparent;
+  box-shadow:none;
+  animation:planet-float 9s ease-in-out infinite;
+}
+.planet-shell::after{display:none}
+.planet-canvas{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+}
+.planet-atmosphere{
+  inset:1.5%;
+  border-color:rgba(192,210,235,.38);
+  box-shadow:0 0 18px rgba(160,190,230,.13),inset 0 0 28px rgba(160,190,230,.07);
+}
+.planet-readout{
+  color:#aeb9c9;
+  font-size:.54rem;
+  letter-spacing:.16em;
+}
+.readout-top{left:1%;top:5%}
+.readout-bottom{right:0;bottom:5%}
+.hero-art::before{
+  content:"";
+  position:absolute;
+  inset:4%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(119,145,180,.08),transparent 68%);
+  pointer-events:none;
+}
+@media(max-width:760px){
+  .hero-art{width:67vw;right:-15%;top:62%;opacity:.64}
+  .planet-readout{font-size:.42rem}
+}
+@media(max-width:480px){
+  .brand-typing{max-width:10ch}
+  .hero-art{width:72vw;right:-23%;opacity:.48}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-typing{width:10ch;animation:none;border-right:0}
+  .planet-shell{animation:none}
+}
