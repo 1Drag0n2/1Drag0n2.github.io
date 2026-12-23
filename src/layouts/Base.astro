@@ -16,12 +16,13 @@ const links = Object.entries(sections).map(([id, s]) => ({ href: `${base}/${id}/
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="theme-color" content="#080a09" />
+    <meta name="theme-color" content="#101522" />
     <title>{full}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
   </head>
   <body>
+    <span class="shooting-star" aria-hidden="true"></span>
     <header class="site-header">
       <div class="shell nav-shell">
         <a class="brand" href={`${base}/`} aria-label="HackL0g home"><span class="brand-mark">H</span><span>HACKL0G<span class="brand-dot">.IO</span></span></a>
@@ -36,8 +37,46 @@ const links = Object.entries(sections).map(([id, s]) => ({ href: `${base}/${id}/
       <div class="shell footer-inner">
         <span>© {new Date().getFullYear()} HACKL0G.IO</span>
         <span>LEARN THE RULES <b>·</b> UNDERSTAND THE SYSTEM <b>·</b> QUESTION THE CODE</span>
-        <div><a href={`${base}/gallery/`}>Gallery</a><a href={`${base}/certificates/`}>Credentials</a></div>
+        <div class="footer-links"><a href={`${base}/gallery/`}>Gallery</a><a href={`${base}/certificates/`}>Credentials</a><button class="key-easter-egg" type="button" data-key-easter-egg aria-label="Claim the hidden key" aria-pressed="false"><span aria-hidden="true">🔑</span></button><span class="key-message" data-key-message aria-live="polite"></span></div>
       </div>
     </footer>
+    <script>
+      const keyButton = document.querySelector<HTMLButtonElement>('[data-key-easter-egg]');
+      const keyMessage = document.querySelector<HTMLElement>('[data-key-message]');
+
+      if (keyButton && keyMessage) {
+        const storageKey = 'hacklog-key-claimed';
+
+        const showClaimedKey = (message: string) => {
+          keyButton.dataset.claimed = 'true';
+          keyButton.setAttribute('aria-pressed', 'true');
+          keyButton.setAttribute('aria-label', 'You found the key');
+          keyButton.innerHTML = '<span aria-hidden="true">🗝️</span>';
+          keyMessage.textContent = message;
+        };
+
+        try {
+          if (localStorage.getItem(storageKey) === 'true') {
+            showClaimedKey('KEY CLAIMED');
+          }
+        } catch {
+          // The key still works for this visit if browser storage is unavailable.
+        }
+
+        keyButton.addEventListener('click', () => {
+          if (keyButton.dataset.claimed === 'true') {
+            keyMessage.textContent = 'ALREADY CLAIMED';
+            return;
+          }
+
+          showClaimedKey('YOU FOUND THE KEY!');
+          try {
+            localStorage.setItem(storageKey, 'true');
+          } catch {
+            // Keep the claimed state for the current page even without storage.
+          }
+        });
+      }
+    </script>
   </body>
 </html>
