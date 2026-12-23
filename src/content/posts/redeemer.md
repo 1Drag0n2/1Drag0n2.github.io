@@ -1,5 +1,6 @@
 ---
 title: "Redeemer"
+machineUrl: "https://app.hackthebox.com/machines/Redeemer"
 description: "Unauthenticated Redis On Port 6379"
 date: 2026-12-22
 section: writeups

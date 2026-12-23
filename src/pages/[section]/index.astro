@@ -47,7 +47,7 @@ const archive = posts.slice(1);
             <div class="case-content">
               <div class="case-meta"><span>FIELD REPORT / {fmt(featured.data.date)}</span><span class="case-status"><i></i> PUBLISHED</span></div>
               <p class="case-label">LATEST WRITE-UP</p>
-              <h2>{featured.data.title}</h2>
+              <h2><a class="machine-title-link" href={`${base}/${featured.data.section}/${featured.id}/`}>{featured.data.title}</a></h2>
               <p class="case-description">{featured.data.description}</p>
               <div class="case-tags">
                 {featured.data.tags.map((tag) => <span>#{tag}</span>)}
