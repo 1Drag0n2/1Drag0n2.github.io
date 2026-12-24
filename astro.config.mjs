@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
-// This repository is the account's GitHub Pages user site.
-// Keep the site at https://1drag0n2.github.io/ (no project subpath).
+// GitHub Pages project site: https://1drag0n2.github.io/hackl0g.io/
 export default defineConfig({
   site: 'https://1drag0n2.github.io',
+  base: '/hackl0g.io',
   markdown: { shikiConfig: { theme: 'github-dark' } },
 });
