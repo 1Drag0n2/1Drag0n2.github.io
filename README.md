@@ -32,7 +32,7 @@
 
 ## 🌐 Visita el blog
 
-👉 **[https://1drag0n2.github.io](https://1drag0n2.github.io)**
+👉 **[https://1drag0n2.github.io/hackl0g.io](https://1drag0n2.github.io/hackl0g.io)**
 
 ## 🧱 Stack
 
