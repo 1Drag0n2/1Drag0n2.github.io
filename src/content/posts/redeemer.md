@@ -7,8 +7,6 @@ section: writeups
 tags: [htb, starting-point, redis, linux]
 ---
 
-#Solo publica máquinas de CTF/labs retiradas, o hallazgos con permiso por escrito del cliente o del programa.
-
 ## Summary
 
 **Redeemer** is a Hack The Box machine (Starting Point, Tier 0). Difficulty: **Very Easy**, OS: **Linux**. The goal is to retrieve the flag by exploiting an exposed **Redis 5.0.7** service listening on port **6379/tcp** that requires **no authentication**.
