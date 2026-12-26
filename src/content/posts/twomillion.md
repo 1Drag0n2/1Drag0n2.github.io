@@ -124,7 +124,11 @@ nmap -Pn -sC -sV -p 22,80 -oN evidence/02-service-enum.txt <TARGET_IP>
 
 **Resultado esperado según el escenario público:** servicios SSH y HTTP expuestos. Los banners y versiones exactos deben copiarse desde el resultado real de la sesión, no desde fuentes secundarias.
 
-![Captura de Nmap publicada en el write-up de ziomsec](https://cdn.ziomsec.com/twomillion/1.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No corresponde a una ejecución del autor de este informe.</sub>\n\n**Evidencia propia pendiente:** insertar captura o extracto saneado de `01-full-port-scan.txt` y `02-service-enum.txt`.
+![Captura de Nmap publicada en el write-up de ziomsec](https://cdn.ziomsec.com/twomillion/1.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No corresponde a una ejecución del autor de este informe.</sub>
+
+**Evidencia propia pendiente:** insertar captura o extracto saneado de `01-full-port-scan.txt` y `02-service-enum.txt`.
 
 ### 5.2 Resolución del nombre virtual
 
@@ -160,7 +164,11 @@ printf '%s' '<BASE64_INVITE_CODE>' | base64 -d
 
 **Observación:** el mecanismo de invitación forma parte del reto de laboratorio. Su presencia, por sí sola, no se clasifica como vulnerabilidad independiente en este informe.
 
-![Respuesta de generación de código de invitación publicada en el write-up de ziomsec](https://cdn.ziomsec.com/twomillion/5.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). El código mostrado pertenece a la sesión del autor original y no debe reutilizarse.</sub>\n\n**Evidencia propia pendiente:** captura de la respuesta ROT13, decodificación y registro satisfactorio, ocultando datos de sesión.
+![Respuesta de generación de código de invitación publicada en el write-up de ziomsec](https://cdn.ziomsec.com/twomillion/5.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). El código mostrado pertenece a la sesión del autor original y no debe reutilizarse.</sub>
+
+**Evidencia propia pendiente:** captura de la respuesta ROT13, decodificación y registro satisfactorio, ocultando datos de sesión.
 
 ## 6. Explotación de la aplicación
 
@@ -390,9 +398,17 @@ También se revisa el buzón local del usuario:
 cat /var/mail/admin
 ```
 
-En el escenario de la máquina, el mensaje hace referencia a una vulnerabilidad relacionada con OverlayFS y FUSE. Esta pista dirige la investigación hacia **CVE-2023-0386**.\n\n![Correo local de referencia sobre OverlayFS y FUSE](https://cdn.ziomsec.com/twomillion/29.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No constituye evidencia de acceso del autor de este informe.</sub>
+En el escenario de la máquina, el mensaje hace referencia a una vulnerabilidad relacionada con OverlayFS y FUSE. Esta pista dirige la investigación hacia **CVE-2023-0386**.
 
-La presencia de una versión de kernel aparentemente antigua es un indicador para investigar, no una confirmación automática de vulnerabilidad. La validación debe considerar los parches aplicados por la distribución y el comportamiento del sistema.\n\n![Salida uname de una ejecución publicada por ziomsec](https://cdn.ziomsec.com/twomillion/30.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). La versión mostrada debe contrastarse con la obtenida en la sesión propia.</sub>
+![Correo local de referencia sobre OverlayFS y FUSE](https://cdn.ziomsec.com/twomillion/29.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No constituye evidencia de acceso del autor de este informe.</sub>
+
+La presencia de una versión de kernel aparentemente antigua es un indicador para investigar, no una confirmación automática de vulnerabilidad. La validación debe considerar los parches aplicados por la distribución y el comportamiento del sistema.
+
+![Salida uname de una ejecución publicada por ziomsec](https://cdn.ziomsec.com/twomillion/30.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). La versión mostrada debe contrastarse con la obtenida en la sesión propia.</sub>
 
 ### Hallazgo HTB-2M-004 — Escalada local mediante CVE-2023-0386
 
@@ -443,7 +459,15 @@ El resultado esperado en el laboratorio es que la identidad efectiva corresponda
 - **Figura 12:** procedencia y compilación del PoC utilizado.
 - **Figura 13:** comprobación final de privilegios mediante `id`.
 
-![Compilación del PoC CVE-2023-0386 en una ejecución publicada por ziomsec](https://cdn.ziomsec.com/twomillion/33.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/).</sub>\n\n![Resultado de ejecución del PoC con shell root, publicado por ziomsec](https://cdn.ziomsec.com/twomillion/35.webp)\n\n<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No se incluye la captura de lectura de flags.</sub>\n\n> **Pendiente:** registrar la versión exacta del kernel observada, el repositorio del PoC utilizado, su commit o hash y las capturas de la ejecución propia. No afirmar que un kernel es vulnerable únicamente por su número de versión: las distribuciones pueden aplicar parches retroactivos.
+![Compilación del PoC CVE-2023-0386 en una ejecución publicada por ziomsec](https://cdn.ziomsec.com/twomillion/33.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/).</sub>
+
+![Resultado de ejecución del PoC con shell root, publicado por ziomsec](https://cdn.ziomsec.com/twomillion/35.webp)
+
+<sub>Figura de referencia externa. Fuente: [Moiz Bootwala — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/). No se incluye la captura de lectura de flags.</sub>
+
+> **Pendiente:** registrar la versión exacta del kernel observada, el repositorio del PoC utilizado, su commit o hash y las capturas de la ejecución propia. No afirmar que un kernel es vulnerable únicamente por su número de versión: las distribuciones pueden aplicar parches retroactivos.
 
 #### Recomendaciones de remediación
 
@@ -479,7 +503,8 @@ Desde una perspectiva defensiva, los controles prioritarios son la autorización
 2. [NIST National Vulnerability Database — CVE-2023-0386](https://nvd.nist.gov/vuln/detail/CVE-2023-0386)
 3. [Ubuntu Security — CVE-2023-0386](https://ubuntu.com/security/CVE-2023-0386)
 4. [Red Hat — CVE-2023-0386](https://access.redhat.com/security/cve/cve-2023-0386)
-5. [Datadog Security Labs — OverlayFS CVE-2023-0386: overview and detection](https://securitylabs.datadoghq.com/articles/overlayfs-cve-2023-0386/)\n6. [Moiz Bootwala (ziomsec) — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/) — fuente de las capturas externas atribuidas en este documento.
+5. [Datadog Security Labs — OverlayFS CVE-2023-0386: overview and detection](https://securitylabs.datadoghq.com/articles/overlayfs-cve-2023-0386/)
+6. [Moiz Bootwala (ziomsec) — Two Million HTB Writeup](https://ziomsec.com/writeups/hackthebox/twomillion/) — fuente de las capturas externas atribuidas en este documento.
 
 ---
 
@@ -488,7 +513,8 @@ Desde una perspectiva defensiva, los controles prioritarios son la autorización
 - [ ] Sustituir la fecha de ejecución por la fecha real.
 - [ ] Registrar la IP de la máquina solo si no supone revelar información sensible.
 - [ ] Adjuntar el escaneo Nmap original y revisar que corresponde al objetivo.
-- [ ] Adjuntar capturas propias para cada hallazgo y sustituir las imágenes externas ilustrativas.\n- [ ] Confirmar las condiciones de reutilización de las capturas externas antes de mantenerlas en una publicación pública.
+- [ ] Adjuntar capturas propias para cada hallazgo y sustituir las imágenes externas ilustrativas.
+- [ ] Confirmar las condiciones de reutilización de las capturas externas antes de mantenerlas en una publicación pública.
 - [ ] Redactar cookies, tokens, contraseñas, correos personales y flags.
 - [ ] Registrar versiones, herramientas y comandos realmente utilizados.
 - [ ] Registrar el PoC de CVE-2023-0386 con URL, commit y hash.
