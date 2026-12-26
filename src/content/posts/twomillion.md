@@ -1,6 +1,6 @@
 ---
-title: "TwoMillion — Evaluación de seguridad y cadena de compromiso"
-description: "Informe técnico de laboratorio sobre enumeración web, control de acceso roto en API, inyección de comandos, exposición de credenciales y escalada local mediante CVE-2023-0386."
+title: "TwoMillion — Análisis técnico de la cadena de compromiso"
+description: "Análisis técnico educativo de TwoMillion basado en referencias públicas. Incluye cadena de ataque, hallazgos, riesgos y medidas de mitigación."
 date: 2026-12-26
 section: writeups
 tags: [htb, twomillion, linux, api-security, broken-access-control, command-injection, cve-2023-0386, privilege-escalation]
@@ -23,11 +23,11 @@ draft: false
 | Estado del informe | Borrador técnico — pendiente de validación y evidencias |
 | Autor | HackL0g.io |
 
-> **Clasificación:** material educativo de laboratorio. Este documento describe técnicas ejecutadas exclusivamente contra la máquina TwoMillion de Hack The Box dentro de su entorno autorizado. No debe interpretarse como una evaluación de un sistema de producción.
+> **Clasificación:** análisis educativo de laboratorio basado en documentación pública. El autor de este artículo no aporta todavía evidencias de una ejecución propia; por tanto, las técnicas y resultados descritos representan la cadena documentada públicamente y no deben presentarse como pruebas realizadas personalmente. No debe interpretarse como una evaluación independiente ni como una evaluación de un sistema de producción.
 
 ## 1. Declaración de uso y limitaciones
 
-Este informe documenta una evaluación puntual sobre un objetivo de laboratorio. Los resultados representan el estado observado durante la ejecución y no deben extrapolarse a otros activos, versiones o entornos.
+Este informe documenta una evaluación puntual sobre un objetivo de laboratorio. Los resultados descritos proceden de referencias públicas sobre el laboratorio y no de una ejecución propia verificada en este artículo. No deben extrapolarse a otros activos, versiones o entornos.
 
 Las direcciones IP, nombres de usuario, cookies de sesión, tokens, contraseñas y flags deben tratarse como datos sensibles. En esta publicación se utilizan marcadores para los valores específicos de la sesión y no se publican flags ni secretos recuperados.
 
@@ -35,7 +35,7 @@ La ruta técnica descrita se basa en el comportamiento conocido de la máquina. 
 
 ## 2. Resumen ejecutivo
 
-La evaluación de TwoMillion permite recorrer una cadena de compromiso que comienza en la superficie web y termina con la obtención de privilegios de superusuario en el sistema Linux.
+Los write-ups públicos de TwoMillion documentan una cadena de compromiso que comienza en la superficie web y termina con la obtención de privilegios de superusuario en el sistema Linux. Este artículo organiza esa cadena como análisis técnico y guía de estudio; no afirma que el autor haya reproducido personalmente todos los pasos.
 
 La aplicación reproduce una versión antigua de la plataforma Hack The Box. La fase inicial consiste en analizar el mecanismo de invitación y registrar una cuenta. Tras autenticarse, la enumeración de la API revela una operación administrativa que acepta modificaciones de atributos de usuario sin aplicar una autorización adecuada. El abuso de esta debilidad permite elevar el rol de la cuenta.
 
@@ -93,7 +93,7 @@ Durante la enumeración local se identifica un archivo de configuración `.env` 
 
 ## 4. Metodología
 
-La evaluación se organiza en fases inspiradas en prácticas de pruebas de seguridad y en una secuencia de trabajo reproducible:
+El análisis se organiza en fases inspiradas en prácticas de pruebas de seguridad y en una secuencia de trabajo reproducible:
 
 | Fase | Objetivo | Actividades |
 |---|---|---|
@@ -466,7 +466,7 @@ El punto de entrada lógico no depende de una vulnerabilidad aislada del sistema
 
 Desde una perspectiva defensiva, los controles prioritarios son la autorización del lado del servidor, la eliminación de la construcción de comandos mediante shell, la protección y rotación de secretos, la separación de identidades y una política de actualización de kernel rigurosa.
 
-**Resultado del escenario:** la cadena de ataque documentada conduce desde una cuenta web controlada por el evaluador hasta privilegios `root` en el host de laboratorio. La publicación definitiva de este informe queda condicionada a incorporar evidencias originales de la ejecución.
+**Resultado documentado en las fuentes consultadas:** la cadena descrita conduce desde una cuenta web hasta privilegios `root` en el host de laboratorio. Este resultado no constituye evidencia de una ejecución propia. Si se realiza una reproducción independiente, deberá publicarse una revisión con fecha, comandos, versiones y capturas originales.
 
 ## 10. Lecciones técnicas
 
